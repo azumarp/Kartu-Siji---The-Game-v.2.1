@@ -1,0 +1,212 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>KARTU SIJI - THE GAME</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Nunito:wght@700;800&family=Pacifico&display=swap">
+<style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--R:#e0302d;--Y:#f6b800;--G:#2fa24a;--B:#1b7fe0;--ink:#1b1b1b;--pn:#fffffff2;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--pn:#1f2b26f2;--ink:#f1f1f1;color-scheme:dark}}
+:root[data-theme="dark"]{--pn:#1f2b26f2;--ink:#f1f1f1;color-scheme:dark}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(ellipse at 50% 30%,#31a066 0,#17613d 55%,#0a3322 100%) fixed;color:#fff;font-family:Nunito,"Trebuchet MS",Verdana,sans-serif;font-weight:700;display:flex;flex-direction:column;overflow-x:hidden}
+#app{flex:1;display:flex;flex-direction:column;padding:8px 10px 70px;gap:8px;max-width:980px;width:100%;margin:0 auto;box-sizing:border-box}
+h1{font-family:Bungee,Impact,sans-serif;font-weight:400;margin:6px 0 0;text-align:center;font-size:clamp(20px,6vw,42px);color:#ffd33d;letter-spacing:1px;text-shadow:0 1px 0 #c98f00,0 2px 0 #b57f00,0 3px 0 #9c6c00,0 4px 0 #835a00,0 8px 10px #0009}
+h1 i{color:#fff;font-style:normal}
+.sub{font-family:Pacifico,cursive;text-align:center;font-size:clamp(13px,3.6vw,18px);color:#ffe9a8;text-shadow:0 2px 4px #0008;margin-bottom:4px}
+.pn{background:var(--pn);color:var(--ink);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px;box-shadow:0 10px 24px #0007,inset 0 1px 0 #fff8;border:2px solid #0002}
+input,select{font:inherit;padding:9px 12px;border-radius:10px;border:2px solid #0003;background:#fff;color:#111;box-shadow:inset 0 2px 4px #0002}
+button{font:inherit;font-weight:800;padding:9px 16px;border-radius:12px;border:0;background:linear-gradient(#ffe48a,#f2a900);color:#3b2600;box-shadow:0 4px 0 #a86f00,0 8px 10px #0005;cursor:pointer;transition:transform .08s,box-shadow .08s}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 #a86f00,0 3px 4px #0005}
+button:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.cf{display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center}
+.cf input[type=number]{width:70px}
+.opps{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.op{position:relative;background:linear-gradient(#0003,#0007);border-radius:16px;padding:8px 12px 6px;text-align:center;min-width:110px;border:3px solid transparent;box-shadow:0 8px 16px #0006,inset 0 1px 0 #fff3}
+.op.t{border-color:#ffd33d;animation:glow 1.2s infinite}.op.off{opacity:.6;filter:grayscale(.6)}
+.fan{display:flex;justify-content:center;padding-left:22px;margin:6px 0 4px;min-height:50px}
+.fan .card{width:34px;height:50px;border-width:2px;border-radius:6px;margin-left:-22px;box-shadow:0 2px 3px #0008}
+.fan .card b{font-size:7px}.fan em{align-self:center;margin-left:4px;font-style:normal;font-size:12px}
+.mid{display:flex;gap:26px;justify-content:center;align-items:center;margin:10px 0;perspective:800px}
+.mid .card{width:78px;height:116px}.mid .card b{font-size:36px}
+.pile{box-shadow:2px 2px 0 #2a2a2a,4px 4px 0 #1d1d1d,6px 6px 0 #111,8px 16px 16px #000a !important}
+.card{--c:#444;width:60px;height:90px;border-radius:11px;border:3px solid #fff;background:linear-gradient(135deg,#fff4 0,#0000 45%,#0003 100%),var(--c);box-shadow:inset 0 1px 0 #fff9,0 3px 0 #0004,0 9px 12px #0008;position:relative;flex:none;cursor:pointer;user-select:none;transition:transform .15s,box-shadow .15s;color:#fff;font-family:Bungee,Impact,sans-serif}
+.cR{--c:var(--R)}.cY{--c:var(--Y)}.cG{--c:var(--G)}.cB{--c:var(--B)}
+.cW{background:linear-gradient(135deg,#fff4 0,#0000 45%,#0003 100%),conic-gradient(var(--R) 0 25%,var(--Y) 0 50%,var(--G) 0 75%,var(--B) 0)}.cW b{color:#222}
+.card b{position:absolute;inset:14% 10%;border-radius:50%;background:#fff;color:var(--c);display:flex;align-items:center;justify-content:center;font-weight:400;font-size:27px;transform:rotate(-24deg);box-shadow:inset 0 -5px 0 #0002,0 2px 3px #0004}
+.card i{position:absolute;top:3px;left:5px;font-size:12px;font-style:normal;text-shadow:0 1px 2px #0007}.card i.r{top:auto;left:auto;bottom:3px;right:5px;transform:rotate(180deg)}
+.back{--c:#161616;background:radial-gradient(circle at 30% 20%,#4a4a4a,#111);border-color:#eee}.back b{background:var(--R);color:#ffe45e;font-size:15px}
+.mine{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:14px 0 8px;perspective:700px}
+.mine .card:hover{transform:translateY(-8px) rotateX(10deg) scale(1.05)}
+.mine .card.dim{opacity:.45;filter:saturate(.6)}.mine .card.sel{transform:translateY(-20px) scale(1.07);box-shadow:0 0 0 3px #ffe45e,0 14px 18px #000a}
+.deal{animation:deal .35s both}.pop{animation:pop .45s both}
+@keyframes deal{from{transform:translateY(-70px) scale(.6) rotate(-14deg);opacity:0}}
+@keyframes pop{0%{transform:scale(1.8) rotate(-20deg);opacity:0}60%{transform:scale(.92)}100%{transform:none;opacity:1}}
+@keyframes glow{50%{box-shadow:0 0 0 3px #ffd33d,0 0 24px #ffd33d}}
+@keyframes bub{from{transform:translateY(10px) scale(.4);opacity:0}12%{transform:none;opacity:1}85%{opacity:1}to{transform:translateY(-16px);opacity:0}}
+@keyframes p{to{transform:scale(1.08)}}
+.bub{position:absolute;top:-14px;right:-6px;font-size:34px;animation:bub 3s both;filter:drop-shadow(0 3px 3px #0006);pointer-events:none;z-index:3}
+.dot{display:inline-block;width:20px;height:20px;border-radius:50%;border:2px solid #fff;vertical-align:middle;box-shadow:0 2px 4px #0006,inset 0 -3px 0 #0003}
+.log{text-align:center;min-height:22px;position:relative}
+.ban{background:linear-gradient(#e53935,#a51d1a);border-radius:12px;padding:7px 12px;font-weight:800;text-align:center;box-shadow:0 4px 8px #0006}
+.call{font-size:20px;background:linear-gradient(#ff6b66,#d3231d);color:#fff;box-shadow:0 4px 0 #8a1410,0 8px 10px #0006;animation:p .5s infinite alternate}
+.tb{height:6px;border-radius:4px;background:#0006;margin-top:4px;overflow:hidden}.tb i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#ffd33d,#e53935)}
+.ov{position:fixed;inset:0;background:#000b;display:flex;align-items:center;justify-content:center;padding:16px;z-index:5}.ov .pn{max-width:380px;width:100%;text-align:center}
+.pk{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pk button{height:56px;color:#fff;box-shadow:0 4px 0 #0006,0 8px 10px #0005}
+small{opacity:.85}
+#mu{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:8px;z-index:4;padding:6px 10px}
+#net{display:none;position:fixed;top:0;left:0;right:0;background:#b71c1c;text-align:center;padding:6px;z-index:9}body[data-off="1"] #net{display:block}
+#chat{position:fixed;left:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:4;display:none}
+#cb{position:relative}#cu{position:absolute;top:-6px;right:-6px;background:#e53935;color:#fff;border-radius:10px;padding:0 6px;font-size:12px;font-style:normal}#cu:empty{display:none}
+#cp{display:none;width:min(300px,calc(100vw - 20px));background:var(--pn);color:var(--ink);border-radius:14px;padding:8px;margin-bottom:8px;box-shadow:0 10px 24px #000a;flex-direction:column;gap:6px}
+#chat.open #cp{display:flex}#cl{height:120px;overflow:auto;font-size:14px;word-break:break-word}
+.emo{display:flex;gap:4px;flex-wrap:wrap}.emo button{padding:2px 8px;font-size:20px;box-shadow:0 2px 0 #a86f00}
+@media (max-width:520px){.card{width:50px;height:76px}.card b{font-size:22px}.mid .card{width:66px;height:98px}}
+
+#app{padding-bottom:150px}
+#mu,#pz{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));z-index:4;padding:6px 10px}#mu{right:8px}#pz{left:8px;display:none}
+.act{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center;max-width:520px;margin:0 auto;width:100%}
+.al{justify-self:end}.ar{justify-self:start;margin-left:28px}
+.glow::after{content:'';position:absolute;inset:-4px;border-radius:15px;pointer-events:none;box-shadow:0 0 14px 4px #ffe45e;animation:gp 1s ease-in-out infinite alternate}
+.glow.w::after{animation:rb 2.2s linear infinite}.pile.glow::after{box-shadow:0 0 18px 6px #5ee7ff}
+@keyframes gp{from{opacity:.5}to{opacity:1}}
+@keyframes rb{0%,100%{box-shadow:0 0 16px 6px #ff3b3b}25%{box-shadow:0 0 16px 6px #ffd33d}50%{box-shadow:0 0 16px 6px #38d66b}75%{box-shadow:0 0 16px 6px #3aa0ff}}
+.gl-p{animation:glp 1s ease-in-out infinite alternate;background:linear-gradient(#ff9bd6,#ff3fb0);color:#4a0030;box-shadow:0 4px 0 #a60069,0 0 20px 6px #ff5cc0}
+@keyframes glp{to{box-shadow:0 4px 0 #a60069,0 0 8px 2px #ff5cc0}}
+.gl-g{background:linear-gradient(#9cf08c,#2fb44a);color:#06300f;box-shadow:0 4px 0 #1b7a30,0 0 20px 6px #6dff8a}
+.mine.turn .card{outline:3px solid #00e5ff;outline-offset:2px}
+.yt{font-family:Bungee,Impact,sans-serif;color:#00e5ff;text-shadow:0 0 10px #00e5ff;letter-spacing:2px;animation:gp .7s infinite alternate}
+.rp{font-size:34px;padding:6px 16px}
+#chat{width:min(320px,calc(100vw - 16px))}
+#cf{display:flex;flex-direction:column;gap:3px;margin-bottom:5px;pointer-events:none}
+#cf div{background:#000a;border-radius:10px;padding:3px 9px;font-size:13px;word-break:break-word;width:fit-content;max-width:100%}
+#cf div:nth-last-child(3){opacity:.55}#cf div:nth-last-child(2){opacity:.8}
+.cr{flex-wrap:nowrap}.cr input{flex:1;min-width:0;padding:6px 10px}.cr button{padding:5px 10px;box-shadow:0 2px 0 #a86f00}
+#ce{display:none;background:var(--pn);border-radius:12px;padding:6px;margin-bottom:5px}#chat.eo #ce{display:flex}
+#chat.min #cf,#chat.min #ce,#chat.min .cr>:not(#cm){display:none}
+</style></head><body><div id="net">Reconnecting…</div><button id="pz" title="Pause">⏸</button><button id="mu" title="Sound">🔊</button><div id="app"></div><div id="chat"></div><script>
+const DEF={max:4,mode:0,cap:500,rw:3,hand:7,cw:3,cp:2,tt:30,pt:120,mN:1,mS:1,mV:1,mD:1,mF:1,stk:1};
+const RNG={max:[2,4],mode:[0,1],cap:[50,5000],rw:[1,20],hand:[3,15],cw:[1,10],cp:[1,4],tt:[0,300],pt:[10,600],mN:[0,1],mS:[0,1],mV:[0,1],mD:[0,1],mF:[0,1],stk:[0,1]};
+const CN={R:'Red',Y:'Yellow',G:'Green',B:'Blue'};
+const val=c=>c[1]==='D'?2:c[1]==='F'?4:0;
+const pts=c=>/\d/.test(c[1])?+c[1]:c[0]==='W'?50:20;
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function firstOK(s,c){return s.pend?val(c)>=s.pv&&val(c)>0:c[0]==='W'||c[0]===s.col||c[1]===s.top[1]}
+function multiOK(s,cs){if(cs.length<2)return true;if(s.pend)return false;const v=cs[0][1];if(cs.some(c=>c[1]!==v))return false;
+  const k=/\d/.test(v)?'mN':{S:'mS',V:'mV',D:'mD',F:'mF'}[v];return !!(k&&s.cfg[k])}
+function valid(s,idx){const p=s.pl[s.turn],cs=idx.map(i=>p.h[i]);
+  if(!cs.length||cs.some(c=>!c)||new Set(idx).size!==idx.length)return false;
+  if(s.drew&&(idx.length!==1||idx[0]!==s.drewIdx))return false;
+  return firstOK(s,cs[0])&&multiOK(s,cs)}
+const SYM={S:'\u2298',V:'\u21C4',D:'+2',F:'+4',W:'\u2605'},EMO=['😂','😎','😡','😭','👍','🔥','🤔','👏'];
+let me={id:Math.random().toString(36).slice(2,9),name:''};
+try{me.id=sessionStorage.getItem('sid')||me.id;sessionStorage.setItem('sid',me.id);me.name=sessionStorage.getItem('nm')||''}catch(x){}
+let S=null,host=false,sel=[],ask=null,note='',unread=0,bub={},mute=false,tdl=0,pdl=0,lastNp=-1,lastHand=0,lastTick=0,ddl=0,AC=null;
+const $=s=>document.querySelector(s),app=$('#app');
+const e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const face=(c,i,cl='')=>{const v=/\d/.test(c[1])?c[1]:SYM[c[1]];return `<div class="card c${c[0]} ${cl}" data-i="${i}"><i>${v}</i><b>${v}</b><i class="r">${v}</i></div>`};
+const fan=n=>Array.from({length:Math.min(n,12)},()=>'<div class="card back"><b>SIJI</b></div>').join('')+(n>12?`<em>+${n-12}</em>`:'');
+const head=()=>'<h1>KARTU SIJI <i>-</i> THE GAME</h1><div class="sub">Mas Muza &amp; Sahra Cantik Battlefield</div>';
+function snd(k){if(mute)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();
+  const T={play:[[520,.07],[740,.09]],draw:[[320,.06],[250,.08]],turn:[[660,.08],[880,.12]],win:[[523,.12],[659,.12],[784,.12],[1047,.3]],alarm:[[900,.09],[700,.09],[900,.09]],tick:[[1300,.03]],chat:[[820,.05]],pause:[[420,.1],[300,.16]]}[k];
+  let t=AC.currentTime;for(const[f,d]of T){const o=AC.createOscillator(),g=AC.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.15,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d);t+=d*.8}}catch(x){}}
+function got(n){const o=S;S=n;host=S.pl[0].id===me.id;sel=[];
+  try{if(S.code&&location.hash!=='#'+S.code)history.replaceState(null,'','#'+S.code)}catch(x){}
+  const mi=S.pl.findIndex(p=>p.id===me.id);tdl=Date.now()+(S.tms||0);pdl=Date.now()+(S.pms||0);ddl=Date.now()+(S.dms||0);
+  if(o){if(S.ph!==o.ph&&(S.ph==='round'||S.ph==='match'))snd('win');
+    else if(S.np!==o.np)snd('play');
+    else if(mi>=0&&o.pl[mi]&&S.pl[mi].h.length>o.pl[mi].h.length)snd('draw');
+    if(S.ph==='play'&&S.turn===mi&&(o.turn!==S.turn||o.ph!=='play'))snd('turn');
+    if(S.call&&(!o.call||o.call.k!==S.call.k))snd('alarm');
+    if(!!S.pause!==!!o.pause)snd('pause');if(S.duel&&!o.duel)snd('alarm')}
+  render()}
+function gotChat(c){
+  if(c.e){bub[c.id]={e:String(c.e).slice(0,8),t:Date.now()};render();setTimeout(render,3100)}
+  const f=$('#cf');if(f){const d=document.createElement('div');d.textContent=String(c.n||'?')+': '+String(c.e||c.m||'');f.appendChild(d);while(f.children.length>3)f.removeChild(f.firstChild)}
+  if(c.id!==me.id)snd('chat')}
+function chatUI(){const c=$('#chat');if(!S){c.style.display='none';return}c.style.display='block';if(c.dataset.on)return;c.dataset.on=1;
+  c.innerHTML=`<div id="cf"></div><div id="ce" class="emo">${EMO.map(x=>`<button>${x}</button>`).join('')}</div><div class="row cr"><button id="cx">😀</button><input id="ci" maxlength="120" placeholder="Chat…"><button id="cs">➤</button><button id="cm">−</button></div>`;
+  $('#cx').onclick=()=>c.classList.toggle('eo');$('#cm').onclick=()=>{c.classList.toggle('min');$('#cm').textContent=c.classList.contains('min')?'+':'−'};
+  c.querySelectorAll('#ce button').forEach(b=>b.onclick=()=>{tx.chat({e:b.textContent});c.classList.remove('eo')});
+  const go=()=>{const v=$('#ci').value.trim();if(v){tx.chat({m:v});$('#ci').value=''}};$('#cs').onclick=go;$('#ci').onkeydown=k=>{if(k.key==='Enter')go()}}
+function entry(){const h=(location.hash||'').replace('#','').toLowerCase();
+  app.innerHTML=`${head()}<div class="pn"><b>Your username</b><input id="nm" maxlength="14" placeholder="Type a name" value="${e(me.name)}">
+  <div class="row"><button id="mk">Create room</button></div><b>Or join a friend’s room</b>
+  <div class="row"><input id="cd" placeholder="Room code" value="${e(h)}" maxlength="8"><button id="jn">Join</button></div>${note?`<div>${e(note)}</div>`:''}</div>`;
+  const nm=()=>{me.name=$('#nm').value.trim();try{sessionStorage.setItem('nm',me.name)}catch(x){}if(!me.name){note='Please enter a username first.';entry();return false}return true};
+  $('#mk').onclick=()=>{if(nm())tx.join('',true)};$('#jn').onclick=()=>{const c=$('#cd').value.trim().toLowerCase();if(nm()&&c)tx.join(c,false)}}
+function lobby(){
+  const c=S.cfg,H=host,code=S.code,link=linkBase()+code;
+  const num=(k,l,mn,mx)=>`<label>${l}</label>${H?`<input class="cf" data-k="${k}" type="number" min="${mn}" max="${mx}" value="${c[k]}">`:`<b>${c[k]}</b>`}`;
+  const tg=(k,l)=>`<label>${l}</label>${H?`<input class="cf" data-k="${k}" type="checkbox" ${c[k]?'checked':''}>`:`<b>${c[k]?'On':'Off'}</b>`}`;
+  const md=`<label>Game mode</label>${H?`<select class="cf" data-k="mode"><option value="0" ${c.mode?'':'selected'}>Points</option><option value="1" ${c.mode?'selected':''}>Round wins</option></select>`:`<b>${c.mode?'Round wins':'Points'}</b>`}`;
+  app.innerHTML=`${head()}<div class="pn"><b>Room code: ${e(code)}</b>
+  <div class="row"><input id="lk" readonly value="${e(link)}" style="flex:1;min-width:0"><button id="cp2">Copy link</button></div>
+  <b>Players (${S.pl.length}/${c.max})</b>${S.pl.map(p=>`<div>${e(p.n)}${p.id===me.id?' (you)':''}${p.id===S.pl[0].id?' – host':''}${p.off?' ⚠ offline':''}</div>`).join('')}</div>
+  <div class="pn"><b>Game options${H?'':' (set by host)'}</b><div class="cf">
+  ${num('max','Max players',2,4)}${md}${c.mode?num('rw','Round wins needed',1,20):num('cap','Score cap to win',50,5000)}${num('hand','Starting cards',3,15)}${num('cw','Last-card window (sec)',1,10)}${num('cp','Last-card penalty (cards)',1,4)}${num('tt','Turn timer (sec, 0 = off)',0,300)}${num('pt','Max pause time (sec)',10,600)}
+  ${tg('mN','Multi-play same numbers')}${tg('mS','Multi-play Skip')}${tg('mV','Multi-play Reverse')}${tg('mD','Multi-play +2')}${tg('mF','Multi-play +4')}${tg('stk','Stacking (equal or higher)')}</div>
+  ${H?`<button id="go" ${S.pl.length<2?'disabled':''}>Start game</button>`:'<small>Waiting for the host to start…</small>'}</div>`;
+  $('#cp2').onclick=()=>{$('#lk').select();try{navigator.clipboard.writeText(link)}catch(x){document.execCommand('copy')}$('#cp2').textContent='Copied!'};
+  if(H){document.querySelectorAll('.cf[data-k]').forEach(el=>el.onchange=()=>tx.send({t:'cfg',k:el.dataset.k,v:el.type==='checkbox'?+el.checked:+el.value}));$('#go').onclick=()=>tx.send({t:'start'})}}
+function game(){
+  const mi=S.pl.findIndex(p=>p.id===me.id),m=S.pl[mi],P=!!S.pause,D=!!S.duel,my=S.turn===mi&&S.ph==='play'&&!P&&!D,top=S.top,hl=m.h.length,live=S.ph==='play'&&S.cfg.tt&&!P&&!D,U=S.cfg.mode?'wins':'pts',T=S.cfg.mode?S.cfg.rw:S.cfg.cap,okPlay=my&&sel.length>0&&valid(S,sel),canDraw=my&&(S.pend>0||!S.drew);
+  const dis=i=>{if(!my)return true;const c=m.h[i];return S.drew?i!==S.drewIdx:!firstOK(S,c)&&!(sel.length&&sel[0]!==i&&multiOK(S,[m.h[sel[0]],c])&&c[1]===m.h[sel[0]][1])};
+  const bb=id=>bub[id]&&Date.now()-bub[id].t<3000?`<div class="bub">${bub[id].e}</div>`:'';
+  app.innerHTML=`${head()}<div class="opps">${S.pl.map((p,i)=>i===mi?'':`<div class="op ${i===S.turn&&S.ph==='play'?'t':''} ${p.off?'off':''}">${bb(p.id)}<b>${e(p.n)}</b>${p.off?' ⚠':''}<div class="fan">${fan(p.h.length)}</div><small>${p.h.length} cards · ${p.s} ${U}</small>${live&&i===S.turn?'<div class="tb"><i id="tb"></i></div>':''}</div>`).join('')}</div>
+  <div class="mid"><div class="card back pile${canDraw?' glow':''}" id="dp"><b>${S.pend&&my?'+'+S.pend:S.dn}</b></div>${face(top,'',S.np!==lastNp?'pop':'')}<div><span class="dot" style="background:var(--${S.col})"></span> ${CN[S.col]}<br><small>${S.dir>0?'↻':'↺'} ${e(S.pl[S.turn].n)}’s turn${live?' · <span id="tm"></span>':''}</small></div></div>
+  ${S.pend?`<div class="ban">Pending draw: +${S.pend}${my?' – stack a +'+S.pv+' or higher, or tap the pile':''}</div>`:''}<div class="log">${e(S.log)}</div>
+  <div class="act"><div class="al">${S.call?`<button class="call" id="cl2">${S.call.pid===me.id?'SIJI!':'Catch '+e(S.pl.find(p=>p.id===S.call.pid).n)+'!'}</button>`:''}</div><button id="pl" class="${okPlay?'gl-g':''}" ${okPlay?'':'disabled'}>Play ${sel.length||''}</button><div class="ar">${my&&S.drew?'<button id="ps" class="gl-p">Pass</button>':''}</div></div>
+  <div class="mine${my?' turn':''}">${m.h.map((c,i)=>face(c,i,(dis(i)?'dim ':(c[0]==='W'?'glow w ':'glow '))+(sel.includes(i)?'sel ':'')+(hl>lastHand&&i>=lastHand?'deal':''))).join('')}</div>
+  <div class="log">${bb(me.id)}${my?'<div class="yt">★ YOUR TURN ★</div>':''}<small>You: ${e(m.n)} · ${m.s}/${T} ${U}</small>${live&&my?'<div class="tb"><i id="tb"></i></div>':''}</div>`;
+  lastNp=S.np;lastHand=hl;
+  $('#dp').onclick=()=>{if(my)tx.send({t:'draw'})};
+  document.querySelectorAll('.mine .card').forEach(el=>el.onclick=()=>{const i=+el.dataset.i;snd('tick');if(!my)return;
+    if(sel.includes(i))sel=sel.filter(x=>x!==i);
+    else if(!sel.length){if(!dis(i))sel=[i]}
+    else if(multiOK(S,[m.h[sel[0]],m.h[i]])&&m.h[i][1]===m.h[sel[0]][1]&&!S.drew)sel.push(i);
+    else if(!dis(i))sel=[i];game()});
+  if(my){$('#pl').onclick=()=>{const l=m.h[sel[sel.length-1]];if(l[0]==='W'){ask=sel.slice();picker()}else{tx.send({t:'play',i:sel});sel=[]}};
+    const ps=$('#ps');if(ps)ps.onclick=()=>tx.send({t:'pass'})}
+  const cl=$('#cl2');if(cl)cl.onclick=()=>tx.send({t:'call'});
+  if(S.ph!=='play')over();else if(P)pauseOv();else if(D)duelOv()}
+function duelOv(){const d=S.duel,o=document.createElement('div');o.className='ov';const A=e(S.pl.find(p=>p.id===d.a).n),B=e(S.pl.find(p=>p.id===d.b).n),iA=d.a===me.id,iB=d.b===me.id,I={R:'✊',P:'✋',S:'✌️','-':'⏱'};let h='';
+  if(d.st==='choose')h=iA?`<b>You got caught! 😱</b><div>${B} caught you before you called SIJI.</div><div class="row" style="justify-content:center"><button id="d1">Submit (draw ${S.cfg.cp})</button><button id="d2">Challenge ✊✋✌️</button></div><small>Win the challenge and draw nothing. Lose and draw ${S.cfg.cp*2}.</small>`:`<b>${A} got caught by ${B}!</b><div>Choosing: submit or challenge…</div>`;
+  else if(d.st==='rps')h=`<b>${A} vs ${B}</b><div>${iA||iB?'Pick now!':'Rock Paper Scissors…'}</div><div class="row" style="justify-content:center">${iA||iB?['R','P','S'].map(c=>`<button class="rp" data-c="${c}" ${d.got.includes(me.id)?'disabled':''}>${I[c]}</button>`).join(''):''}</div><div>${d.got.includes(me.id)?'✔ Locked in · ':''}${d.got.length}/2 picked</div>`;
+  else h=`<b>${I[d.pk.a]} ${A} vs ${B} ${I[d.pk.b]}</b><div>${e(S.log)}</div>`;
+  o.innerHTML=`<div class="pn">${h}${d.st!=='result'?'<div>⏱ <b id="dm"></b></div>':''}</div>`;document.body.appendChild(o);
+  const x=$('#d1');if(x)x.onclick=()=>tx.send({t:'duel',c:'submit'});const y=$('#d2');if(y)y.onclick=()=>tx.send({t:'duel',c:'challenge'});
+  o.querySelectorAll('.rp').forEach(b=>b.onclick=()=>tx.send({t:'rps',c:b.dataset.c}))}
+function pauseOv(){const o=document.createElement('div');o.className='ov';const off=S.pl.filter(p=>p.off).map(p=>e(p.n)).join(', ');
+  o.innerHTML=`<div class="pn"><b>⏸ Game paused</b><div>${e(S.log)}</div>${off?`<div>Waiting for: ${off}</div>`:''}<div>Resumes automatically in <b id="pm"></b></div><button id="rs">Resume now</button></div>`;
+  document.body.appendChild(o);$('#rs').onclick=()=>tx.send({t:'resume'})}
+function picker(){const o=document.createElement('div');o.className='ov';
+  o.innerHTML='<div class="pn"><b>Choose a color</b><div class="pk">'+'RYGB'.split('').map(c=>`<button data-c="${c}" style="background:var(--${c})">${CN[c]}</button>`).join('')+'</div></div>';
+  document.body.appendChild(o);o.querySelectorAll('button').forEach(b=>b.onclick=()=>{tx.send({t:'play',i:ask,col:b.dataset.c});sel=[];o.remove()})}
+function over(){const o=document.createElement('div');o.className='ov';const w=S.pl.find(p=>p.id===S.win);
+  o.innerHTML=`<div class="pn"><b>${S.ph==='match'?'🏆 '+e(w.n)+' wins the match!':e(w.n)+' wins the round'}</b>${S.pl.map(p=>`<div>${e(p.n)}: ${p.s} ${S.cfg.mode?'wins':'pts'}</div>`).join('')}${host?`<button id="nx">${S.ph==='match'?'Rematch':'Next round'}</button>`:'<small>Waiting for the host…</small>'}</div>`;
+  document.body.appendChild(o);if(host)$('#nx').onclick=()=>{o.remove();tx.send({t:'next'})}}
+function render(){document.querySelectorAll('.ov').forEach(x=>x.remove());chatUI();$('#pz').style.display=S&&S.ph==='play'&&!S.pause&&!S.duel?'block':'none';
+  if(!S)return entry();
+  if(!S.pl.some(p=>p.id===me.id)){app.innerHTML=head()+'<div class="pn">Joining room… If this stays here, the room may be full or already started.</div>';return}
+  S.ph==='lobby'?lobby():game()}
+setInterval(()=>{if(!S||S.ph!=='play')return;if(S.duel){const el=$('#dm');if(el)el.textContent=Math.ceil(Math.max(0,ddl-Date.now())/1000)+'s';return}
+  if(S.pause){const r=Math.max(0,Math.ceil((pdl-Date.now())/1000)),el=$('#pm');if(el)el.textContent=Math.floor(r/60)+':'+String(r%60).padStart(2,'0');return}
+  const t=S.cfg.tt;if(!t)return;const ms=Math.max(0,tdl-Date.now()),el=$('#tm'),b=$('#tb');
+  if(el)el.textContent=Math.ceil(ms/1000)+'s';if(b)b.style.width=Math.min(100,ms/(t*10))+'%';
+  const s=Math.ceil(ms/1000);if(ms>0&&s<=5&&s!==lastTick&&S.pl[S.turn].id===me.id){lastTick=s;snd('tick')}},250);
+$('#mu').onclick=()=>{mute=!mute;$('#mu').textContent=mute?'🔇':'🔊'};
+$('#pz').onclick=()=>tx.send({t:'pause'});
+let ws=null,rc='';
+const linkBase=()=>location.origin+'/#';
+const tx={
+ send(a){if(ws&&ws.readyState===1)ws.send(JSON.stringify({...a,q:S?S.q:0}))},
+ chat(o){if(ws&&ws.readyState===1)ws.send(JSON.stringify({t:'chat',...o}))},
+ join(code,create){
+  if(ws){ws.onclose=null;ws.close()}
+  ws=new WebSocket((location.protocol==='https:'?'wss://':'ws://')+location.host);
+  ws.onopen=()=>{document.body.dataset.off='';ws.send(JSON.stringify({t:'join',id:me.id,n:me.name,code,create:!!create}))};
+  ws.onmessage=m=>{const d=JSON.parse(m.data);
+   if(d.t==='s'){rc=d.s.code;got(d.s)}else if(d.t==='chat')gotChat(d);else if(d.t==='err'){rc='';note=d.m;S=null;render()}};
+  ws.onclose=()=>{if(rc){document.body.dataset.off=1;setTimeout(()=>tx.join(rc,false),2000)}}}
+};
+setInterval(()=>{if(ws&&ws.readyState===1)ws.send('{"t":"ping"}')},25000);
+
+entry();
+</script></body></html>
